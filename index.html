@@ -581,7 +581,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
         </div>
       </div>
 
-      <button class="calc-cta" onclick="window.open('https://app.akli-lb.org','_blank')" data-cta="calculator">
+      <button class="calc-cta" data-cta="calculator">
         Build my real plan on Akli →
       </button>
     </div>
@@ -793,6 +793,26 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
 
   // page_view on load
   track("page_view", {}, "navigation");
+
+  // Carry this visitor's identity across to app.akli-lb.org, which is a
+  // separate origin and so starts with empty localStorage/sessionStorage —
+  // without this, every CTA click looked like a brand new person the moment
+  // they landed in the webapp. akli-web's getAnonId() adopts ?lid= on first
+  // load (see FrontEnd/akli-web/src/lib/analytics.ts).
+  function buildAppUrl(base){
+    var url = new URL(base, window.location.href);
+    url.searchParams.set("lid", getAnonId());
+    var utm = getUtm();
+    if (utm.source) url.searchParams.set("utm_source", utm.source);
+    if (utm.medium) url.searchParams.set("utm_medium", utm.medium);
+    if (utm.campaign) url.searchParams.set("utm_campaign", utm.campaign);
+    return url.toString();
+  }
+  document.querySelectorAll('a[href^="https://app.akli-lb.org"]').forEach(function(a){
+    a.href = buildAppUrl(a.href);
+  });
+  var calcCta = document.querySelector('[data-cta="calculator"]');
+  if (calcCta) calcCta.addEventListener("click", function(){ window.open(buildAppUrl("https://app.akli-lb.org"), "_blank"); });
 
   // CTA / button clicks — every element tagged data-cta="..."
   document.querySelectorAll("[data-cta]").forEach(function(el){

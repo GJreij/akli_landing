@@ -286,6 +286,7 @@ section{padding:64px 0;}
 .price-row.loading{opacity:.55;}
 .price-row b{display:block;font-size:19px;font-weight:700;}
 .price-row small{font-size:10.5px;opacity:.75;text-transform:uppercase;letter-spacing:.4px;}
+.price-note{grid-column:span 2;margin-top:-6px;font-size:11px;color:rgba(255,255,255,.65);text-align:right;}
 .calc-card .calc-cta{
   margin-top:18px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
   background:var(--teal-dark);color:var(--white);border-radius:12px;padding:15px;font-weight:700;
@@ -649,6 +650,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
           <div><b id="priceDayOut">…</b><small>/ day</small></div>
           <div><b id="priceWeekOut">…</b><small>/ week</small></div>
         </div>
+        <p class="price-note">Estimated — final price confirmed with our team on WhatsApp</p>
       </div>
 
       <button class="calc-cta" data-cta="calculator">
@@ -715,6 +717,9 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
           <li>Pause anytime — just stop ordering</li>
           <li>Delivery around your week</li>
         </ul>
+        <a class="btn btn-primary" href="#calculator" data-cta="pricing_to_calculator" style="margin-top:20px;">
+          Try the price calculator →
+        </a>
       </div>
     </div>
   </div>

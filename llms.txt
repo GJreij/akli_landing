@@ -1,0 +1,24 @@
+# Akli
+
+> Akli is a macro-optimised meal delivery service in Beirut and Jounieh, Lebanon. Customers get their exact daily calorie, protein, carb and fat targets calculated for their goal (cut, maintain, or bulk), then order fresh, made-to-order meals built to hit those numbers.
+
+## What Akli does
+- Calculates a customer's exact macros (calories, protein, carbs, fat) from their body stats and goal — no prior nutrition knowledge needed.
+- Builds meal plans from a menu engineered to hit those macros per serving; the menu rotates every two weeks.
+- Cooks fresh, never-frozen meals and delivers them to the customer's door on a schedule.
+- Customers can change their plan anytime directly on the website, or get help over WhatsApp.
+
+## Service area
+- Beirut to Jounieh, Lebanon, and the areas around.
+- Exact coverage is confirmed per address over WhatsApp.
+
+## Pricing model
+- No flat fee and no subscription tiers.
+- Usage-based pricing: customers pay for what their plan actually needs, gram by gram (protein, carbs, fat), not a fixed price.
+- No lock-in — order what you need, when you need it, and pause anytime by simply not ordering.
+
+## Links
+- Homepage: https://akli-lb.org/
+- Calculate a plan: https://app.akli-lb.org/?start=onboarding
+- WhatsApp: https://wa.me/96181567192
+- Order via Toters: https://dlct3.app.link/sWrjkhbdZ3b

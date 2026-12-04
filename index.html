@@ -330,16 +330,16 @@ section{padding:64px 0;}
 .testi-who .name{font-size:13px;font-weight:700;}
 .testi-who .meta{font-size:11.5px;color:var(--light);}
 
-/* ---------- pricing teaser ---------- */
-.pricing-card{
-  background:var(--white);border:1px solid var(--border);border-radius:28px;
-  padding:48px;display:grid;grid-template-columns:1fr;gap:32px;align-items:center;
-  box-shadow:0 30px 60px -24px rgba(6,51,48,.15);
-}
-.pricing-card h2{font-size:26px;color:var(--primary);margin-bottom:10px;}
-.pricing-card ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-top:14px;}
-.pricing-card ul li{font-size:13.5px;color:var(--muted);display:flex;gap:8px;align-items:center;}
-.pricing-card ul li::before{content:"✓";color:var(--teal-dark);font-weight:700;}
+/* ---------- pricing list (left of the calculator) ---------- */
+.pr-list{display:flex;flex-direction:column;gap:10px;}
+.pr-item{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px 16px;}
+.pr-item .ico{width:34px;height:34px;border-radius:10px;background:rgba(103,177,176,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px;}
+.pr-item b{display:block;font-size:15px;color:var(--white);font-weight:600;}
+.pr-item small{display:block;font-size:12.5px;color:rgba(238,233,230,.65);}
+.pr-item > div{flex:1;min-width:0;text-align:left;}
+.pr-val{font-family:'Playfair Display',serif;font-size:19px;color:var(--white);white-space:nowrap;}
+.pr-foot{margin-top:14px;font-size:13px;color:rgba(238,233,230,.7);}
+#mealsRow button{min-width:0;}
 
 /* ---------- faq ---------- */
 .faq{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
@@ -414,8 +414,6 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
   .calc-grid{grid-template-columns:1fr;}
   .calc-section .section-head{text-align:center;}
   .testi-grid{grid-template-columns:1fr;}
-  .pricing-card{grid-template-columns:1fr;text-align:center;}
-  .pricing-card .pr-rows,.pricing-card .pf-est{margin-left:auto;margin-right:auto;}
 }
 @media (max-width:560px){
   .steps{grid-template-columns:1fr;gap:0;max-width:420px;margin:0 auto;}
@@ -427,22 +425,8 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
   .phone{width:220px;height:460px;}
 }
 /* Price-first block (2026-12): price and food visible without scrolling */
-.pf-out{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:8px;}
-.pf-out b{font-size:26px;color:var(--primary);}
-.pf-note{font-size:12px;color:var(--light);margin:2px 0 0;}
 .hero-flex{font-size:14.5px;font-weight:600;color:var(--teal-dark);margin:-14px 0 28px;}
 .pf-link{color:var(--teal-dark);text-decoration:underline;white-space:nowrap;}
-.pr-rows{margin:16px 0 8px;max-width:420px;}
-.pr-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--primary);}
-.pr-row span:last-child{color:var(--muted);}
-.pr-small{font-size:13px;color:var(--muted);margin:6px 0 0;}
-.pf-est{margin-top:14px;max-width:420px;}
-.pf-est summary{display:inline-block;cursor:pointer;color:var(--teal-dark);font-weight:600;font-size:14px;text-decoration:underline;list-style:none;}
-.pf-est summary::-webkit-details-marker{display:none;}
-.pf-est[open] summary{margin-bottom:10px;}
-.pf-est .pillrow{margin-bottom:8px;flex-wrap:nowrap;}
-.pf-est .pillrow button{flex:1;min-width:0;padding:8px 4px;font-size:13px;}
-.pf-est .pf-out{justify-content:center;}
 @media (max-width:920px){.pf{margin:0 auto 24px;}}
 .menu-more{text-align:center;margin-top:18px;}
 </style>
@@ -658,23 +642,32 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
 <!-- CALCULATOR -->
 <section class="calc-section" id="calculator">
   <div class="wrap calc-grid">
-    <div class="reveal">
-      <span class="tag">Try it now</span>
-      <h2>See your numbers before you commit to anything</h2>
-      <p style="margin-bottom:24px;">Same engine behind the website — pick your calories and diet style, see your macros and price instantly.</p>
-      <ul class="feature-list">
-        <li><span class="ico">🎯</span> Set your own daily calorie target</li>
-        <li><span class="ico">⚖️</span> Pick the diet style that fits you</li>
-        <li><span class="ico">💬</span> Fine-tuned with you over WhatsApp</li>
-      </ul>
+    <div class="reveal" id="pricing">
+      <span class="tag">Pricing</span>
+      <h2>Pay for what you eat</h2>
+      <p style="margin-bottom:24px;">Each plan is priced from your own portions, gram by gram, so a lighter plan costs less.</p>
+      <div class="pr-list">
+        <div class="pr-item"><span class="ico">🍽️</span><div><b>A single meal</b><small>Just lunch, or just dinner</small></div><span class="pr-val"><span class="pfMealFrom">$7</span> to <span class="pfMealTo">$10</span></span></div>
+        <div class="pr-item"><span class="ico">📅</span><div><b>A full day</b><small>3 meals + 1 snack</small></div><span class="pr-val"><span class="pfDayFrom">$21</span> to <span class="pfDayTo">$27</span></span></div>
+        <div class="pr-item"><span class="ico">🛵</span><div><b>Delivery</b><small>10% off from 10 days</small></div><span class="pr-val">$2 a day</span></div>
+      </div>
+      <p class="pr-foot">No subscription. Pick your days, stop anytime.</p>
     </div>
 
     <div class="calc-card reveal">
-      <h3>Quick macro calculator</h3>
+      <h3>Your plan, priced</h3>
       <div class="calc-grid-inputs" style="grid-template-columns:1fr;">
         <div class="field">
-          <label>Daily calories · <span id="kcalLabel">2000</span> kcal</label>
-          <input type="range" id="kcal" min="900" max="4000" step="50" value="2000" />
+          <label>How much do you want?</label>
+          <div class="pillrow" id="mealsRow">
+            <button data-val="1">1 meal</button>
+            <button data-val="2">2 meals</button>
+            <button data-val="4" class="active">Full day</button>
+          </div>
+        </div>
+        <div class="field">
+          <label><span id="kcalWhat">Daily calories</span> · <span id="kcalLabel">2100</span> kcal</label>
+          <input type="range" id="kcal" min="900" max="4000" step="50" value="2100" />
         </div>
         <div class="field">
           <label>Diet style</label>
@@ -688,25 +681,25 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
 
       <div class="calc-result">
         <div>
-          <div class="kcal" id="kcalOut">2140</div>
-          <div class="kcal-lbl">kcal / day</div>
+          <div class="kcal" id="kcalOut">2100</div>
+          <div class="kcal-lbl" id="kcalOutLbl">kcal / day</div>
         </div>
         <div style="grid-column:span 2;">
           <div class="macro-pills">
-            <div><b id="proteinOut">165g</b><small>Protein</small></div>
-            <div><b id="carbsOut">210g</b><small>Carbs</small></div>
-            <div><b id="fatOut">62g</b><small>Fat</small></div>
+            <div><b id="proteinOut">116g</b><small>Protein</small></div>
+            <div><b id="carbsOut">242g</b><small>Carbs</small></div>
+            <div><b id="fatOut">75g</b><small>Fat</small></div>
           </div>
         </div>
         <div class="price-row loading" id="priceRow" style="grid-column:span 2;">
-          <div><b id="priceDayOut">…</b><small>/ day</small></div>
+          <div><b id="priceDayOut">…</b><small id="priceDayLbl">/ day</small></div>
           <div><b id="priceWeekOut">…</b><small>/ week</small></div>
         </div>
-        <p class="price-note">Estimated — final price confirmed with our team on WhatsApp</p>
+        <p class="price-note">Estimate, + $2 delivery a day. Your exact price comes with your plan.</p>
       </div>
 
       <button class="calc-cta" data-cta="calculator">
-        Build my real plan on Akli →
+        Get my plan →
       </button>
     </div>
   </div>
@@ -734,41 +727,6 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
         <div class="stars">★★★★★</div>
         <p>"WhatsApp support that actually responds. They adjusted my plan twice when my training changed."</p>
         <div class="testi-who"><div class="avatar">T</div><div><div class="name">Tony H.</div><div class="meta">Beirut</div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PRICING TEASER -->
-<section id="pricing">
-  <div class="wrap">
-    <div class="pricing-card reveal">
-      <div>
-        <h2>Pay for what you eat</h2>
-        <p class="muted">Each plan is priced from your own portions, gram by gram, so a lighter plan costs less.</p>
-        <div class="pr-rows">
-          <div class="pr-row"><span>A single meal</span><span><span class="pfMealFrom">$7</span> to <span class="pfMealTo">$10</span></span></div>
-          <div class="pr-row"><span>A full day, 3 meals + 1 snack</span><span><span class="pfDayFrom">$21</span> to <span class="pfDayTo">$27</span></span></div>
-        </div>
-        <p class="pr-small">Delivery $2 a day · 10% off from 10 days · no subscription, stop anytime</p>
-        <details class="pf-est" id="pfEstimate">
-          <summary>Estimate for my goal</summary>
-          <div class="pillrow" id="pfGoal" aria-label="Your goal">
-            <button data-val="lose">Lose weight</button>
-            <button data-val="maintain" class="active">Maintain</button>
-            <button data-val="build">Build muscle</button>
-          </div>
-          <div class="pillrow" id="pfMeals" aria-label="How many meals">
-            <button data-val="1">1 meal</button>
-            <button data-val="2">2 meals</button>
-            <button data-val="4" class="active">Full day</button>
-          </div>
-          <div class="pf-out"><span class="muted">About</span><b id="pfPrice">…</b><span class="muted" id="pfPer">a day</span></div>
-          <p class="pf-note" id="pfNote">Estimate. Your exact price comes with your plan.</p>
-        </details>
-        <a class="btn btn-primary" href="https://app.akli-lb.org/?start=onboarding" target="_blank" rel="noopener" data-cta="pricing_get_plan" style="margin-top:20px;">
-          Get my plan →
-        </a>
       </div>
     </div>
   </div>
@@ -954,14 +912,14 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
       }
     });
   }, { threshold: 0.4 });
-  ["hero","how","calculator","menu","results","pricing","faq"].forEach(function(id){
+  ["hero","how","calculator","menu","results","faq"].forEach(function(id){
     var el = document.getElementById(id);
     if (el) sectionObs.observe(el);
   });
 
   // Calculator engagement — fired once, the first time the user touches any input.
   var calcTracked = false;
-  document.querySelectorAll("#calculator input, #calculator select, #dietRow button").forEach(function(el){
+  document.querySelectorAll("#calculator input, #calculator select, #dietRow button, #mealsRow button").forEach(function(el){
     el.addEventListener("input", fireCalcUsed);
     el.addEventListener("click", fireCalcUsed);
   });
@@ -1021,7 +979,29 @@ dietRow.querySelectorAll('button').forEach(b=>{
   });
 });
 const kcalInput=document.getElementById('kcal'), kcalLabel=document.getElementById('kcalLabel');
-kcalInput.addEventListener('input',()=>{ kcalLabel.textContent=kcalInput.value; scheduleCalc(); });
+kcalInput.addEventListener('input',()=>{
+  kcalLabel.textContent=kcalInput.value;
+  if (mealsCount===4) dayKcal=Number(kcalInput.value); else mealKcal=Number(kcalInput.value);
+  scheduleCalc();
+});
+
+// How much: 1 meal, 2 meals or a full day (3 meals + 1 snack). For 1-2 meals
+// the slider sets calories per meal; for a full day, calories per day.
+const mealsRow=document.getElementById('mealsRow');
+let mealsCount=4, dayKcal=2100, mealKcal=600;
+function setSlider(){
+  const full = mealsCount===4;
+  kcalInput.min = full ? 900 : 300; kcalInput.max = full ? 4000 : 1200; kcalInput.step = full ? 50 : 25;
+  kcalInput.value = full ? dayKcal : mealKcal;
+  kcalLabel.textContent = kcalInput.value;
+  document.getElementById('kcalWhat').textContent = full ? 'Daily calories' : 'Calories per meal';
+}
+mealsRow.querySelectorAll('button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    mealsRow.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active'); mealsCount=Number(b.dataset.val); setSlider(); scheduleCalc();
+  });
+});
 kcalInput.addEventListener('change',scheduleCalc);
 
 // price estimate — same backend + formula as the app (src/lib/flask.ts,
@@ -1030,7 +1010,7 @@ kcalInput.addEventListener('change',scheduleCalc);
 // pre-order estimate (actual price depends on the exact meals picked
 // later), never an exact quote.
 const FLASK_URL = "https://aklilebapp-72376dbe3cc8.herokuapp.com";
-const PRICE_MEALS_PER_DAY = 3, PRICE_AVG_SUBRECIPES_PER_MEAL = 1.5;
+const PRICE_AVG_SUBRECIPES_PER_MEAL = 1.5;
 
 // Fallback only, used if the live call fails — mirrors the live macro_price
 // table (see FrontEnd/akli-web/src/lib/macros.ts fallback for the same values).
@@ -1039,9 +1019,9 @@ const FALLBACK_CARBS_PRICE_PER_G = 0.035;
 const FALLBACK_FAT_PRICE_PER_G = 0.048;
 const FALLBACK_RECIPE_PACKAGING_PER_MEAL = 1;
 
-function fallbackDayPrice(p,c,f){
+function fallbackDayPrice(p,c,f,meals){
   const price = p*FALLBACK_PROTEIN_PRICE_PER_G + c*FALLBACK_CARBS_PRICE_PER_G + f*FALLBACK_FAT_PRICE_PER_G
-    + PRICE_MEALS_PER_DAY*FALLBACK_RECIPE_PACKAGING_PER_MEAL;
+    + meals*FALLBACK_RECIPE_PACKAGING_PER_MEAL;
   return Math.round(price*2)/2; // nearest $0.50
 }
 
@@ -1054,25 +1034,44 @@ function renderPrice(dayPrice, weekPrice){
   priceWeekOut.textContent = '~$' + Math.round(weekPrice);
 }
 
-function fetchPrice(protein, carbs, fat){
+let userTouched=false, priceSeq=0;
+['mealsRow','dietRow'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{ userTouched=true; }));
+kcalInput.addEventListener('input',()=>{ userTouched=true; });
+
+function simPrice(protein, carbs, fat, meals){
+  return fetch(FLASK_URL + "/simple_price_simulator", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ protein_g: protein, carbs_g: carbs, fat_g: fat, meals_per_day: meals,
+      avg_subrecipes_per_meal: PRICE_AVG_SUBRECIPES_PER_MEAL, apply_kcal_discount: true }),
+  }).then(function(res){ if(!res.ok) throw new Error('price_simulator error'); return res.json(); });
+}
+
+function fetchPrice(protein, carbs, fat, meals, kcal){
+  const mySeq = ++priceSeq;
   priceRow.classList.add('loading');
+  document.getElementById('priceDayLbl').textContent = meals===1 ? '/ meal' : meals===2 ? '/ day, 2 meals' : '/ day';
   fetch(FLASK_URL + "/simple_price_simulator", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       protein_g: protein, carbs_g: carbs, fat_g: fat,
-      meals_per_day: PRICE_MEALS_PER_DAY,
+      meals_per_day: meals,
       avg_subrecipes_per_meal: PRICE_AVG_SUBRECIPES_PER_MEAL,
       apply_kcal_discount: true,
     }),
   })
     .then(function(res){ if(!res.ok) throw new Error('price_simulator error'); return res.json(); })
-    .then(function(data){ renderPrice(data.avg_day_price, data.avg_week_price); })
+    .then(function(data){
+      if (mySeq !== priceSeq) return;
+      renderPrice(data.avg_day_price, data.avg_week_price);
+      if (userTouched && window.akliTrack) window.akliTrack("quick_price", { meals: meals, kcal: kcal, diet: dietType, price: data.avg_day_price }, "landing");
+    })
     .catch(function(){
-      const day = fallbackDayPrice(protein, carbs, fat);
+      if (mySeq !== priceSeq) return;
+      const day = fallbackDayPrice(protein, carbs, fat, meals);
       renderPrice(day, day*7);
     })
-    .finally(function(){ priceRow.classList.remove('loading'); });
+    .finally(function(){ if (mySeq === priceSeq) priceRow.classList.remove('loading'); });
 }
 
 // Macro split — identical to byPercent()/macrosFromDiet() in
@@ -1105,7 +1104,11 @@ function scheduleCalc(){
 }
 
 function calc(){
+  // kcal shown = per meal (1-2 meals) or per day (full day); the price is for
+  // everything ordered that day.
   const kcal = Number(kcalInput.value) || 2000;
+  const totalKcal = mealsCount===4 ? kcal : kcal*mealsCount;
+  document.getElementById('kcalOutLbl').textContent = mealsCount===4 ? 'kcal / day' : 'kcal per meal';
 
   const m = macrosByPercent(kcal, dietType);
   const protein = Math.round(m.protein);
@@ -1118,71 +1121,26 @@ function calc(){
   document.getElementById('fatOut').textContent = fat+'g';
   calcResult.classList.remove('loading');
 
-  fetchPrice(protein, carbs, fat);
+  const t = macrosByPercent(totalKcal, dietType);
+  fetchPrice(Math.round(t.protein), Math.max(Math.round(t.carbs),0), Math.round(t.fat), mealsCount, totalKcal);
 }
 calc();
-</script>
 
-<script>
-/* Price-first quick price (2026-12). Live prices from the same Flask
-   /simple_price_simulator the app uses, so the numbers follow macro_price. */
+// Price ranges on the left: lightest to largest typical single meal and full
+// day (3 meals + 1 snack), live from the same price simulator.
 (function(){
-  var FLASK = "https://aklilebapp-72376dbe3cc8.herokuapp.com";
-  // Typical sizes for an instant estimate: one meal, and a full day of 3 meals + 1 snack.
-  var MEAL_KCAL = { lose: 500, maintain: 600, build: 750 };
-  var DAY_KCAL = { lose: 1700, maintain: 2100, build: 2600 };
-  var SPLIT = { lose: [28,47,25], maintain: [22,46,32], build: [28,47,25] };
-  var goal = "maintain", meals = 4, seq = 0;
-  function macros(kcal, g){ var d = SPLIT[g]; return { p: Math.round(kcal*d[0]/400), c: Math.round(kcal*d[1]/400), f: Math.round(kcal*d[2]/900) }; }
-  function price(kcal, g, n){
-    var m = macros(kcal, g);
-    return fetch(FLASK + "/simple_price_simulator", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ protein_g: m.p, carbs_g: m.c, fat_g: m.f, meals_per_day: n, avg_subrecipes_per_meal: 1.5, apply_kcal_discount: true }) })
-      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(d){ return d.avg_day_price; });
+  function range(kcal, diet, meals, cls){
+    const m = macrosByPercent(kcal, diet);
+    simPrice(Math.round(m.protein), Math.round(m.carbs), Math.round(m.fat), meals)
+      .then(function(d){ document.querySelectorAll('.'+cls).forEach(function(el){ el.textContent = '$' + Math.round(d.avg_day_price); }); })
+      .catch(function(){});
   }
-  function money(v){ return "$" + Math.round(v); }
-  function setAll(cls, text){ document.querySelectorAll("." + cls).forEach(function(el){ el.textContent = text; }); }
-  function track(name, meta){ if (window.akliTrack) window.akliTrack(name, meta, "landing"); }
-
-  // Price ranges: lightest to largest typical meal / full day of 3 meals + 1 snack.
-  price(MEAL_KCAL.lose, "lose", 1).then(function(v){ setAll("pfMealFrom", money(v)); }).catch(function(){});
-  price(MEAL_KCAL.build, "build", 1).then(function(v){ setAll("pfMealTo", money(v)); }).catch(function(){});
-  price(DAY_KCAL.lose, "lose", 4).then(function(v){ setAll("pfDayFrom", money(v)); }).catch(function(){});
-  price(DAY_KCAL.build, "build", 4).then(function(v){ setAll("pfDayTo", money(v)); }).catch(function(){});
-
-  var out = document.getElementById("pfPrice"), per = document.getElementById("pfPer"), note = document.getElementById("pfNote");
-  function update(source){
-    var kcal = meals === 4 ? DAY_KCAL[goal] : MEAL_KCAL[goal] * meals, mySeq = ++seq;
-    out.textContent = "…";
-    price(kcal, goal, meals).then(function(v){
-      if (mySeq !== seq) return;
-      out.textContent = money(v);
-      per.textContent = meals === 4 ? "a day (3 meals + snack)" : (meals === 1 ? "for your meal" : "for your 2 meals");
-      note.textContent = "About " + kcal.toLocaleString("en-US") + " kcal" + (meals === 4 ? " a day" : "") + " + $2 delivery a day. Your exact price comes with your plan.";
-      if (source) track("quick_price", { goal: goal, meals: meals, kcal: kcal, price: v, changed: source });
-    }).catch(function(){
-      if (mySeq !== seq) return;
-      out.textContent = "—"; note.textContent = "Couldn't load the price right now. Get your plan to see it.";
-    });
-  }
-  function wire(id, set){
-    var row = document.getElementById(id);
-    row.querySelectorAll("button").forEach(function(b){
-      b.addEventListener("click", function(){
-        row.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
-        b.classList.add("active"); set(b.getAttribute("data-val")); update(id === "pfGoal" ? "goal" : "meals");
-      });
-    });
-  }
-  wire("pfGoal", function(v){ goal = v; });
-  wire("pfMeals", function(v){ meals = Number(v); });
-  var est = document.getElementById("pfEstimate"), loaded = false;
-  est.addEventListener("toggle", function(){
-    if (est.open) track("cta_click", { location: "pricing_estimate_open", text: "Estimate for my goal" });
-    if (est.open && !loaded) { loaded = true; update(null); }
-  });
+  range(500, 'high-protein', 1, 'pfMealFrom');
+  range(750, 'high-protein', 1, 'pfMealTo');
+  range(1700, 'high-protein', 4, 'pfDayFrom');
+  range(2600, 'high-protein', 4, 'pfDayTo');
 })();
 </script>
+
 </body>
 </html>

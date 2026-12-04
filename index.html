@@ -762,7 +762,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
         <p class="muted">Each plan is priced from your own portions, gram by gram, so a lighter plan costs less.</p>
         <div class="pr-rows">
           <div class="pr-row"><span>A single meal</span><span><span class="pfMealFrom">$7</span> to <span class="pfMealTo">$10</span></span></div>
-          <div class="pr-row"><span>A full day, 3 meals</span><span><span class="pfDayFrom">$18</span> to <span class="pfDayTo">$24</span></span></div>
+          <div class="pr-row"><span>A full day, 3 meals + 1 snack</span><span><span class="pfDayFrom">$21</span> to <span class="pfDayTo">$27</span></span></div>
         </div>
         <p class="pr-small">Delivery $2 a day · 10% off from 10 days · no subscription, stop anytime</p>
         <details class="pf-est" id="pfEstimate">
@@ -775,7 +775,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
           <div class="pillrow" id="pfMeals" aria-label="How many meals">
             <button data-val="1">1 meal</button>
             <button data-val="2">2 meals</button>
-            <button data-val="3" class="active">Full day</button>
+            <button data-val="4" class="active">Full day</button>
           </div>
           <div class="pf-out"><span class="muted">About</span><b id="pfPrice">…</b><span class="muted" id="pfPer">a day</span></div>
           <p class="pf-note" id="pfNote">Estimate. Your exact price comes with your plan.</p>
@@ -1142,11 +1142,11 @@ calc();
    /simple_price_simulator the app uses, so the numbers follow macro_price. */
 (function(){
   var FLASK = "https://aklilebapp-72376dbe3cc8.herokuapp.com";
-  // Typical sizes for an instant estimate: one meal, and a full day of 3 meals.
+  // Typical sizes for an instant estimate: one meal, and a full day of 3 meals + 1 snack.
   var MEAL_KCAL = { lose: 500, maintain: 600, build: 750 };
-  var DAY_KCAL = { lose: 1500, maintain: 1900, build: 2300 };
+  var DAY_KCAL = { lose: 1700, maintain: 2100, build: 2600 };
   var SPLIT = { lose: [28,47,25], maintain: [22,46,32], build: [28,47,25] };
-  var goal = "maintain", meals = 3, seq = 0;
+  var goal = "maintain", meals = 4, seq = 0;
   function macros(kcal, g){ var d = SPLIT[g]; return { p: Math.round(kcal*d[0]/400), c: Math.round(kcal*d[1]/400), f: Math.round(kcal*d[2]/900) }; }
   function price(kcal, g, n){
     var m = macros(kcal, g);
@@ -1159,21 +1159,21 @@ calc();
   function setAll(cls, text){ document.querySelectorAll("." + cls).forEach(function(el){ el.textContent = text; }); }
   function track(name, meta){ if (window.akliTrack) window.akliTrack(name, meta, "landing"); }
 
-  // Price ranges: lightest to largest typical meal / full day of 3 meals.
+  // Price ranges: lightest to largest typical meal / full day of 3 meals + 1 snack.
   price(MEAL_KCAL.lose, "lose", 1).then(function(v){ setAll("pfMealFrom", money(v)); }).catch(function(){});
   price(MEAL_KCAL.build, "build", 1).then(function(v){ setAll("pfMealTo", money(v)); }).catch(function(){});
-  price(DAY_KCAL.lose, "lose", 3).then(function(v){ setAll("pfDayFrom", money(v)); }).catch(function(){});
-  price(DAY_KCAL.build, "build", 3).then(function(v){ setAll("pfDayTo", money(v)); }).catch(function(){});
+  price(DAY_KCAL.lose, "lose", 4).then(function(v){ setAll("pfDayFrom", money(v)); }).catch(function(){});
+  price(DAY_KCAL.build, "build", 4).then(function(v){ setAll("pfDayTo", money(v)); }).catch(function(){});
 
   var out = document.getElementById("pfPrice"), per = document.getElementById("pfPer"), note = document.getElementById("pfNote");
   function update(source){
-    var kcal = meals === 3 ? DAY_KCAL[goal] : MEAL_KCAL[goal] * meals, mySeq = ++seq;
+    var kcal = meals === 4 ? DAY_KCAL[goal] : MEAL_KCAL[goal] * meals, mySeq = ++seq;
     out.textContent = "…";
     price(kcal, goal, meals).then(function(v){
       if (mySeq !== seq) return;
       out.textContent = money(v);
-      per.textContent = meals === 3 ? "a day (3 meals)" : (meals === 1 ? "for your meal" : "for your 2 meals");
-      note.textContent = "About " + kcal.toLocaleString("en-US") + " kcal" + (meals === 3 ? " a day" : "") + " + $2 delivery a day. Your exact price comes with your plan.";
+      per.textContent = meals === 4 ? "a day (3 meals + snack)" : (meals === 1 ? "for your meal" : "for your 2 meals");
+      note.textContent = "About " + kcal.toLocaleString("en-US") + " kcal" + (meals === 4 ? " a day" : "") + " + $2 delivery a day. Your exact price comes with your plan.";
       if (source) track("quick_price", { goal: goal, meals: meals, kcal: kcal, price: v, changed: source });
     }).catch(function(){
       if (mySeq !== seq) return;

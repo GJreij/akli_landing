@@ -652,7 +652,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
       <div class="pr-list">
         <div class="pr-item"><span class="ico">🍽️</span><div><b>A single meal</b><small>Just lunch, or just dinner</small></div><span class="pr-val"><small>from</small> <span class="pfMealFrom">$7</span></span></div>
         <div class="pr-item"><span class="ico">📅</span><div><b>A full day</b><small>3 meals + 1 snack</small></div><span class="pr-val"><small>from</small> <span class="pfDayFrom">$21</span></span></div>
-        <div class="pr-item"><span class="ico">🛵</span><div><b>Delivery</b><small>Per delivery day</small></div><span class="pr-val">$2</span></div>
+        <div class="pr-item"><span class="ico">🛵</span><div><b>Delivery</b><small>Free on days of $25 or more</small></div><span class="pr-val">$2 <small>a day</small></span></div>
       </div>
       <div class="pr-deal"><span>10% off your meals</span> when you order 10 days or more</div>
       <p class="pr-foot">Your price follows your portions: try the calculator to see yours. No subscription, stop anytime.</p>
@@ -699,7 +699,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
           <div><b id="priceDayOut">…</b><small id="priceDayLbl">/ day</small></div>
           <div><b id="priceWeekOut">…</b><small>/ week</small></div>
         </div>
-        <p class="price-note">Estimate, + $2 delivery a day. Your exact price comes with your plan.</p>
+        <p class="price-note" id="priceNote">Estimate. Your exact price comes with your plan.</p>
       </div>
 
       <button class="calc-cta" data-cta="calculator">
@@ -1110,6 +1110,9 @@ function fetchPrice(protein, carbs, fat, meals, kcal){
     .then(function(data){
       if (mySeq !== priceSeq) return;
       renderPrice(data.avg_day_price, data.avg_week_price);
+      document.getElementById('priceNote').textContent = (data.avg_day_price >= 25
+        ? 'Estimate, delivery free (day over $25).'
+        : 'Estimate, + $2 delivery a day (free from $25).') + ' Your exact price comes with your plan.';
       if (userTouched && window.akliTrack) window.akliTrack("quick_price", { meals: meals, kcal: kcal, diet: dietType, price: data.avg_day_price }, "landing");
     })
     .catch(function(){

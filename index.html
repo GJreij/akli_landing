@@ -415,6 +415,19 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
   .calc-grid-inputs{grid-template-columns:1fr 1fr;}
   .phone{width:220px;height:460px;}
 }
+/* Price-first block (2026-12): price and food visible without scrolling */
+.pf{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:16px;margin:0 0 24px;max-width:480px;text-align:left;}
+.pf-dishes{display:flex;gap:8px;margin-bottom:12px;}
+.pf-dishes img{flex:1;min-width:0;width:33%;height:78px;object-fit:cover;border-radius:12px;background:var(--border);}
+.pf h3{font-size:18px;margin:0 0 4px;}
+.pf-sub{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;}
+.pf .pillrow{margin-bottom:8px;}
+.pf .pillrow button{min-width:0;padding:8px 6px;}
+.pf-out{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.pf-out b{font-size:26px;color:var(--primary);}
+.pf-note{font-size:12px;color:var(--light);margin:2px 0 0;}
+@media (max-width:920px){.pf{margin:0 auto 24px;}}
+.menu-more{text-align:center;margin-top:18px;}
 </style>
 <script type="application/ld+json">
 {
@@ -522,9 +535,30 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
       <div class="eyebrow"><span class="dot-live"></span> Meal plan delivery · Beirut → Jounieh</div>
       <h1>Your goal.<br><em>Your macros.</em><br>Your meals.</h1>
       <p class="lead">Tell us your goal — we calculate your exact protein, carbs and fat, then cook meals built around <em>your</em> numbers.</p>
+      <div class="pf" id="priceFirst">
+        <div class="pf-dishes">
+          <img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683063415000.png?width=320&quality=75&format=webp" alt="Kebbe bel sayniye" />
+          <img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781545787435000.png?width=320&quality=75&format=webp" alt="Chicken fajita wrap" />
+          <img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683275489000.png?width=320&quality=75&format=webp" alt="Lasagne" />
+        </div>
+        <h3>Order 1 meal or your whole day</h3>
+        <p class="pf-sub">One meal from about <b class="pfMealFrom">$7</b> · a full day (3 meals) from about <b class="pfDayFrom">$18</b> · $2 delivery a day · 10% off from 10 days · no subscription</p>
+        <div class="pillrow" id="pfGoal" aria-label="Your goal">
+          <button data-val="lose">Lose weight</button>
+          <button data-val="maintain" class="active">Maintain</button>
+          <button data-val="build">Build muscle</button>
+        </div>
+        <div class="pillrow" id="pfMeals" aria-label="How many meals">
+          <button data-val="1">1 meal</button>
+          <button data-val="2">2 meals</button>
+          <button data-val="3" class="active">Full day</button>
+        </div>
+        <div class="pf-out"><span class="muted">About</span><b id="pfPrice">…</b><span class="muted" id="pfPer">a day</span></div>
+        <p class="pf-note" id="pfNote">Estimate. Your exact price comes with your plan.</p>
+      </div>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://app.akli-lb.org/?start=onboarding" target="_blank" rel="noopener" data-cta="hero">
-          Calculate my plan — free
+          Get my exact plan
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
         </a>
         <a class="btn btn-ghost" href="#how" data-cta="see_how_it_works">See how it works</a>
@@ -558,6 +592,27 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
         </div>
       </div>
       <div class="float-chip chip2">🥗 Delivered fresh today</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU SHOWCASE -->
+<section id="menu">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="tag">The menu</span>
+      <h2>Real food, never boring</h2>
+      <p>A few examples from the menu — macros are calculated per serving by our algorithm, never guessed. The full menu changes every two weeks, so it never gets boring.</p>
+    </div>
+    <div class="menu-scroll reveal">
+      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781545787435000.png?width=480&quality=80&format=webp" alt="Chicken Fajita Wrap" loading="lazy" /></div><div class="dish-body"><h4>Chicken Fajita Wrap</h4></div></div>
+      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683275489000.png?width=480&quality=80&format=webp" alt="Lasagne" loading="lazy" /></div><div class="dish-body"><h4>Lasagne</h4></div></div>
+      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683063415000.png?width=480&quality=80&format=webp" alt="Kebbe Bel Sayniye" loading="lazy" /></div><div class="dish-body"><h4>Kebbe Bel Sayniye</h4></div></div>
+      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781534529630000.png?width=480&quality=80&format=webp" alt="Golden Oat Pancakes" loading="lazy" /></div><div class="dish-body"><h4>Golden Oat Pancakes</h4></div></div>
+      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781542577732000.png?width=480&quality=80&format=webp" alt="Dates & Peanut Butter" loading="lazy" /></div><div class="dish-body"><h4>Dates & Peanut Butter</h4></div></div>
+    </div>
+    <div class="menu-more">
+      <a class="btn btn-ghost" href="https://app.akli-lb.org/menu" target="_blank" rel="noopener" data-cta="full_menu">See this week's full menu →</a>
     </div>
   </div>
 </section>
@@ -660,24 +715,6 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
   </div>
 </section>
 
-<!-- MENU SHOWCASE -->
-<section id="menu">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="tag">The menu</span>
-      <h2>Real food, never boring</h2>
-      <p>A few examples from the menu — macros are calculated per serving by our algorithm, never guessed. The full menu changes every two weeks, so it never gets boring.</p>
-    </div>
-    <div class="menu-scroll reveal">
-      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781545787435000.png?width=480&quality=80&format=webp" alt="Chicken Fajita Wrap" loading="lazy" /></div><div class="dish-body"><h4>Chicken Fajita Wrap</h4></div></div>
-      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683275489000.png?width=480&quality=80&format=webp" alt="Lasagne" loading="lazy" /></div><div class="dish-body"><h4>Lasagne</h4></div></div>
-      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683063415000.png?width=480&quality=80&format=webp" alt="Kebbe Bel Sayniye" loading="lazy" /></div><div class="dish-body"><h4>Kebbe Bel Sayniye</h4></div></div>
-      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781534529630000.png?width=480&quality=80&format=webp" alt="Golden Oat Pancakes" loading="lazy" /></div><div class="dish-body"><h4>Golden Oat Pancakes</h4></div></div>
-      <div class="dish"><div class="dish-img"><img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781542577732000.png?width=480&quality=80&format=webp" alt="Dates & Peanut Butter" loading="lazy" /></div><div class="dish-body"><h4>Dates & Peanut Butter</h4></div></div>
-    </div>
-  </div>
-</section>
-
 <!-- TESTIMONIALS -->
 <section id="results" style="background:var(--white);">
   <div class="wrap">
@@ -713,12 +750,12 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
         <h2>Priced by your plate, not a flat fee</h2>
         <p class="muted">You only pay for what your plan actually needs, gram by gram.</p>
         <ul>
-          <li>No subscription tiers</li>
-          <li>Pause anytime — just stop ordering</li>
-          <li>Delivery around your week</li>
+          <li>Order 1 meal or your whole day: one meal from about <b class="pfMealFrom">$7</b>, a full day (3 meals) from about <b class="pfDayFrom">$18</b></li>
+          <li>$2 delivery a day · 10% off when you order 10 days or more</li>
+          <li>No subscription: pick the days and meals you want, stop anytime</li>
         </ul>
-        <a class="btn btn-primary" href="#calculator" data-cta="pricing_to_calculator" style="margin-top:20px;">
-          Try the price calculator →
+        <a class="btn btn-primary" href="#priceFirst" data-cta="pricing_to_quick_price" style="margin-top:20px;">
+          See my price →
         </a>
       </div>
     </div>
@@ -1074,5 +1111,60 @@ function calc(){
 calc();
 </script>
 
+<script>
+/* Price-first quick price (2026-12). Live prices from the same Flask
+   /simple_price_simulator the app uses, so the numbers follow macro_price. */
+(function(){
+  var FLASK = "https://aklilebapp-72376dbe3cc8.herokuapp.com";
+  // Typical sizes for an instant estimate: one meal, and a full day of 3 meals.
+  var MEAL_KCAL = { lose: 500, maintain: 600, build: 750 };
+  var DAY_KCAL = { lose: 1500, maintain: 1900, build: 2300 };
+  var SPLIT = { lose: [28,47,25], maintain: [22,46,32], build: [28,47,25] };
+  var goal = "maintain", meals = 3, seq = 0;
+  function macros(kcal, g){ var d = SPLIT[g]; return { p: Math.round(kcal*d[0]/400), c: Math.round(kcal*d[1]/400), f: Math.round(kcal*d[2]/900) }; }
+  function price(kcal, g, n){
+    var m = macros(kcal, g);
+    return fetch(FLASK + "/simple_price_simulator", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ protein_g: m.p, carbs_g: m.c, fat_g: m.f, meals_per_day: n, avg_subrecipes_per_meal: 1.5, apply_kcal_discount: true }) })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(d){ return d.avg_day_price; });
+  }
+  function money(v){ return "$" + Math.round(v); }
+  function setAll(cls, text){ document.querySelectorAll("." + cls).forEach(function(el){ el.textContent = text; }); }
+  function track(name, meta){ if (window.akliTrack) window.akliTrack(name, meta, "landing"); }
+
+  // "From" prices: a light single meal and a light full day.
+  price(500, "maintain", 1).then(function(v){ setAll("pfMealFrom", money(v)); }).catch(function(){});
+  price(1500, "lose", 3).then(function(v){ setAll("pfDayFrom", money(v)); }).catch(function(){});
+
+  var out = document.getElementById("pfPrice"), per = document.getElementById("pfPer"), note = document.getElementById("pfNote");
+  function update(source){
+    var kcal = meals === 3 ? DAY_KCAL[goal] : MEAL_KCAL[goal] * meals, mySeq = ++seq;
+    out.textContent = "…";
+    price(kcal, goal, meals).then(function(v){
+      if (mySeq !== seq) return;
+      out.textContent = money(v);
+      per.textContent = meals === 3 ? "a day (3 meals)" : (meals === 1 ? "for your meal" : "for your 2 meals");
+      note.textContent = "About " + kcal.toLocaleString("en-US") + " kcal" + (meals === 3 ? " a day" : "") + " + $2 delivery a day. Your exact price comes with your plan.";
+      if (source) track("quick_price", { goal: goal, meals: meals, kcal: kcal, price: v, changed: source });
+    }).catch(function(){
+      if (mySeq !== seq) return;
+      out.textContent = "—"; note.textContent = "Couldn't load the price right now. Get your plan to see it.";
+    });
+  }
+  function wire(id, set){
+    var row = document.getElementById(id);
+    row.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click", function(){
+        row.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
+        b.classList.add("active"); set(b.getAttribute("data-val")); update(id === "pfGoal" ? "goal" : "meals");
+      });
+    });
+  }
+  wire("pfGoal", function(v){ goal = v; });
+  wire("pfMeals", function(v){ meals = Number(v); });
+  update(null);
+})();
+</script>
 </body>
 </html>

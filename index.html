@@ -916,7 +916,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
       }
     });
   }, { threshold: 0.4 });
-  ["hero","how","calculator","menu","results","faq"].forEach(function(id){
+  ["hero","how","calculator","pricing","menu","results","faq"].forEach(function(id){
     var el = document.getElementById(id);
     if (el) sectionObs.observe(el);
   });
@@ -932,6 +932,42 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
     calcTracked = true;
     track("calculator_interacted", {});
   }
+
+  // Calculator state, read from the page (same values the price is built from).
+  function calcState(){
+    var meals = document.querySelector("#mealsRow button.active"), diet = document.querySelector("#dietRow button.active");
+    var price = document.getElementById("priceDayOut");
+    return {
+      meals: meals ? Number(meals.getAttribute("data-val")) : null,
+      diet: diet ? diet.getAttribute("data-val") : null,
+      kcal: Number(document.getElementById("kcal").value) || null,
+      price_shown: price ? price.textContent : null,
+    };
+  }
+  // Every calculator change: which control, and the state after it.
+  document.querySelectorAll("#mealsRow button, #dietRow button").forEach(function(b){
+    b.addEventListener("click", function(){
+      // after the calculator's own handler has applied the change
+      setTimeout(function(){
+        var st = calcState(); delete st.price_shown;
+        st.field = b.parentElement.id === "mealsRow" ? "meals" : "diet"; st.value = b.getAttribute("data-val");
+        track("calculator_change", st);
+      }, 0);
+    });
+  });
+  var kcalEl = document.getElementById("kcal");
+  if (kcalEl) kcalEl.addEventListener("change", function(){ var st = calcState(); delete st.price_shown; st.field = "kcal"; st.value = Number(kcalEl.value); track("calculator_change", st); });
+  // The calculator's "Get my plan": what they had picked when they left for the app.
+  if (calcCta) calcCta.addEventListener("click", function(){ track("calculator_cta", calcState()); });
+
+  // Taps on things that are NOT buttons (price tiles, the 10% line, how-it-works
+  // steps, menu dishes): shows whether people still take them for buttons.
+  function tapLabel(el){ var h = el.querySelector("b, h3, h4"); return (h ? h.textContent : el.textContent).trim().slice(0, 60); }
+  [[".pr-item", "pricing_tile"], [".pr-deal", "pricing_deal"], ["#how .step", "how_step"], ["#menu .dish", "menu_dish"]].forEach(function(cfg){
+    document.querySelectorAll(cfg[0]).forEach(function(el){
+      el.addEventListener("click", function(){ track("non_button_tap", { element: cfg[1], label: tapLabel(el) }); });
+    });
+  });
 
   // Time on page + max scroll depth — sent once when the user leaves/hides the tab.
   var startTs = Date.now(), maxScrollPct = 0, sentLeave = false;

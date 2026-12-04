@@ -427,16 +427,10 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
   .phone{width:220px;height:460px;}
 }
 /* Price-first block (2026-12): price and food visible without scrolling */
-.pf{background:var(--white);border:1px solid var(--border);border-radius:18px;padding:16px;margin:0 0 24px;max-width:480px;text-align:left;}
-.pf-dishes{display:flex;gap:8px;margin-bottom:12px;}
-.pf-dishes img{flex:1;min-width:0;width:33%;height:78px;object-fit:cover;border-radius:12px;background:var(--border);}
-.pf h3{font-size:18px;margin:0 0 4px;}
-.pf-sub{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.5;}
-.pf .pillrow{margin-bottom:8px;}
-.pf .pillrow button{min-width:0;padding:8px 6px;}
 .pf-out{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-top:8px;}
 .pf-out b{font-size:26px;color:var(--primary);}
 .pf-note{font-size:12px;color:var(--light);margin:2px 0 0;}
+.hero-flex{font-size:14.5px;font-weight:600;color:var(--teal-dark);margin:-14px 0 28px;}
 .pf-link{color:var(--teal-dark);text-decoration:underline;white-space:nowrap;}
 .pr-rows{margin:16px 0 8px;max-width:420px;}
 .pr-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:15px;color:var(--primary);}
@@ -558,15 +552,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
       <div class="eyebrow"><span class="dot-live"></span> Meal plan delivery · Beirut → Jounieh</div>
       <h1>Your goal.<br><em>Your macros.</em><br>Your meals.</h1>
       <p class="lead">Tell us your goal — we calculate your exact protein, carbs and fat, then cook meals built around <em>your</em> numbers.</p>
-      <div class="pf" id="priceFirst">
-        <div class="pf-dishes">
-          <img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683063415000.png?width=320&quality=75&format=webp" alt="Kebbe bel sayniye" />
-          <img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1781545787435000.png?width=320&quality=75&format=webp" alt="Chicken fajita wrap" />
-          <img src="https://rjaypqibeymfopncjxkz.supabase.co/storage/v1/render/image/public/recipePicturesBucket/recipe_picture/1768683275489000.png?width=320&quality=75&format=webp" alt="Lasagne" />
-        </div>
-        <h3>Order one meal or your whole day</h3>
-        <p class="pf-sub">Fresh Lebanese food, weighed to your goal. Pick the days and meals you want, no subscription. <a href="#pricing" class="pf-link" data-cta="hero_how_pricing">How pricing works</a></p>
-      </div>
+      <p class="hero-flex" id="priceFirst">Order one meal or your whole day · <a href="#pricing" class="pf-link" data-cta="hero_how_pricing">How pricing works</a></p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="https://app.akli-lb.org/?start=onboarding" target="_blank" rel="noopener" data-cta="hero">
           Get my plan

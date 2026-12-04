@@ -212,19 +212,24 @@ section{padding:64px 0;}
 .section-head p{color:var(--muted);font-size:16px;}
 
 /* ---------- how it works ---------- */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;counter-reset:step;}
+/* Read as a timeline, not as tappable cards: no card, no hover lift. */
 .step{
-  background:var(--white);border:1px solid var(--border);border-radius:20px;
-  padding:30px 22px;position:relative;transition:transform .25s, box-shadow .25s;
-  text-align:center;display:flex;flex-direction:column;align-items:center;
+  position:relative;counter-increment:step;cursor:default;
+  text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 6px;
 }
-.step:hover{transform:translateY(-8px);box-shadow:0 24px 40px -16px rgba(6,51,48,.18);}
+.step:not(:last-child)::after{
+  content:"";position:absolute;top:27px;left:calc(50% + 40px);right:calc(-50% + 16px);
+  border-top:2px dotted var(--border);
+}
 .step-num{
-  width:50px;height:50px;border-radius:50%;background:var(--off-white);
-  display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:16px;
-  transition:transform .3s, background .3s;
+  width:54px;height:54px;border-radius:50%;background:transparent;border:2px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;flex-shrink:0;
 }
-.step:hover .step-num{transform:scale(1.15) rotate(-6deg);background:#eef7f6;}
+.step-text::before{
+  content:"Step " counter(step);display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--teal-dark);margin-bottom:4px;
+}
 .step h3{font-size:16.5px;color:var(--text);margin-bottom:6px;}
 .step p{font-size:13px;color:var(--muted);}
 
@@ -405,6 +410,7 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
   .trustline{justify-content:center;}
   .hero-visual{margin-top:20px;}
   .steps{grid-template-columns:repeat(2,1fr);}
+  .step:not(:last-child)::after{display:none;}
   .calc-grid{grid-template-columns:1fr;}
   .calc-section .section-head{text-align:center;}
   .testi-grid{grid-template-columns:1fr;}
@@ -412,7 +418,11 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
   .pricing-card .pr-rows,.pricing-card .pf-est{margin-left:auto;margin-right:auto;}
 }
 @media (max-width:560px){
-  .steps{grid-template-columns:1fr;}
+  .steps{grid-template-columns:1fr;gap:0;max-width:420px;margin:0 auto;}
+  .step{flex-direction:row;align-items:flex-start;text-align:left;padding:0 0 24px;}
+  .step:last-child{padding-bottom:0;}
+  .step-num{margin:0 16px 0 0;}
+  .step:not(:last-child)::after{display:block;top:60px;bottom:4px;left:26px;right:auto;border-top:none;border-left:2px dotted var(--border);}
   .calc-grid-inputs{grid-template-columns:1fr 1fr;}
   .phone{width:220px;height:460px;}
 }
@@ -637,23 +647,23 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
     <div class="steps">
       <div class="step reveal">
         <div class="step-num">🎯</div>
-        <h3>Set your goal</h3>
-        <p>Cut, maintain, or bulk — a few quick basics.</p>
+        <div class="step-text"><h3>Set your goal</h3>
+        <p>Cut, maintain, or bulk — a few quick basics.</p></div>
       </div>
       <div class="step reveal">
         <div class="step-num">🧮</div>
-        <h3>We crunch the macros</h3>
-        <p>Your exact kcal, protein, carbs & fat. No templates.</p>
+        <div class="step-text"><h3>We crunch the macros</h3>
+        <p>Your exact kcal, protein, carbs & fat. No templates.</p></div>
       </div>
       <div class="step reveal">
         <div class="step-num">🍽️</div>
-        <h3>Pick your meals</h3>
-        <p>Browse a menu built to hit your numbers. Swap freely.</p>
+        <div class="step-text"><h3>Pick your meals</h3>
+        <p>Browse a menu built to hit your numbers. Swap freely.</p></div>
       </div>
       <div class="step reveal">
         <div class="step-num">🛵</div>
-        <h3>Fresh, to your door</h3>
-        <p>Cooked fresh, delivered on schedule. One WhatsApp away.</p>
+        <div class="step-text"><h3>Fresh, to your door</h3>
+        <p>Cooked fresh, delivered on schedule. One WhatsApp away.</p></div>
       </div>
     </div>
   </div>

@@ -672,9 +672,9 @@ footer{padding:48px 0 32px;border-top:1px solid var(--border);}
       <h2>Pay for what you eat</h2>
       <p style="margin-bottom:24px;">Each plan is priced from your own portions, gram by gram, so a lighter plan costs less.</p>
       <div class="pr-list">
-        <div class="pr-item"><span class="ico">🍽️</span><div><b>A single meal</b><small>Just lunch, or just dinner</small></div><span class="pr-val"><small>from</small> <span class="pfMealFrom">$7</span></span></div>
-        <div class="pr-item"><span class="ico">📅</span><div><b>A full day</b><small>3 meals + 1 snack</small></div><span class="pr-val"><small>from</small> <span class="pfDayFrom">$21</span></span></div>
-        <div class="pr-item"><span class="ico">🛵</span><div><b>Delivery</b><small>Free on days of $25 or more</small></div><span class="pr-val">$2 <small>a day</small></span></div>
+        <div class="pr-item"><span class="ico">🍽️</span><div><b>A single meal</b><small>Just lunch, or just dinner</small></div><span class="pr-val"><small>from</small> <span class="pfMealFrom">$8</span></span></div>
+        <div class="pr-item"><span class="ico">📅</span><div><b>A full day</b><small>3 meals + 1 snack</small></div><span class="pr-val"><small>from</small> <span class="pfDayFrom">$23</span></span></div>
+        <div class="pr-item"><span class="ico">🛵</span><div><b>Delivery</b><small>Per delivery day</small></div><span class="pr-val">$2 <small>a day</small></span></div>
       </div>
       <div class="pr-deal"><span>10% off your meals</span> when you order 10 days or more</div>
       <p class="pr-foot">Your price follows your portions: try the calculator to see yours. No subscription, stop anytime.</p>
@@ -1082,9 +1082,9 @@ const PRICE_AVG_SUBRECIPES_PER_MEAL = 1.5;
 
 // Fallback only, used if the live call fails — mirrors the live macro_price
 // table (see FrontEnd/akli-web/src/lib/macros.ts fallback for the same values).
-const FALLBACK_PROTEIN_PRICE_PER_G = 0.071;
-const FALLBACK_CARBS_PRICE_PER_G = 0.035;
-const FALLBACK_FAT_PRICE_PER_G = 0.048;
+const FALLBACK_PROTEIN_PRICE_PER_G = 0.080;
+const FALLBACK_CARBS_PRICE_PER_G = 0.036;
+const FALLBACK_FAT_PRICE_PER_G = 0.055;
 const FALLBACK_RECIPE_PACKAGING_PER_MEAL = 1;
 
 function fallbackDayPrice(p,c,f,meals){
@@ -1132,9 +1132,7 @@ function fetchPrice(protein, carbs, fat, meals, kcal){
     .then(function(data){
       if (mySeq !== priceSeq) return;
       renderPrice(data.avg_day_price, data.avg_week_price);
-      document.getElementById('priceNote').textContent = (data.avg_day_price >= 25
-        ? 'Estimate, delivery free (day over $25).'
-        : 'Estimate, + $2 delivery a day (free from $25).') + ' Your exact price comes with your plan.';
+      document.getElementById('priceNote').textContent = 'Estimate, + $2 delivery a day. Your exact price comes with your plan.';
       if (userTouched && window.akliTrack) window.akliTrack("quick_price", { meals: meals, kcal: kcal, diet: dietType, price: data.avg_day_price }, "landing");
     })
     .catch(function(){
